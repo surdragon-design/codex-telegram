@@ -1,0 +1,68 @@
+{
+  "agents": {
+    "defaults": {
+      "cliBackends": {
+        "codex-cli": {
+          "command": "/absolute/path/to/codex"
+        }
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "model": {
+          "primary": "google-vertex-proxy/vertex_ai/gemini-3.1-pro-preview"
+        }
+      },
+      {
+        "id": "codex",
+        "workspace": "/home/your-user",
+        "model": {
+          "primary": "codex-cli/gpt-5.4"
+        },
+        "identity": {
+          "name": "Codex"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "telegram",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "codex",
+      "match": {
+        "channel": "telegram",
+        "accountId": "codex-bot"
+      }
+    }
+  ],
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "dmPolicy": "pairing",
+      "allowFrom": [
+        "*"
+      ],
+      "groupPolicy": "open",
+      "streaming": "partial",
+      "accounts": {
+        "codex-bot": {
+          "botToken": "${TELEGRAM_CODEX_BOT_TOKEN}",
+          "dmPolicy": "pairing",
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "open",
+          "streaming": "partial"
+        }
+      }
+    }
+  }
+}
